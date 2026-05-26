@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operations Room Briefing</title>
+  <meta name="description" content="A polished, humorous one-page briefing inspired by an operations room photo.">
+  <style>
+    :root {
+      --ink: #151923;
+      --muted: #687283;
+      --paper: #f5efe5;
+      --card: rgba(255, 255, 255, .86);
+      --navy: #14233e;
+      --slate: #506177;
+      --amber: #e2a64d;
+      --green: #7fbe8b;
+      --ice: #dce8f6;
+      --shadow: 0 30px 86px rgba(16, 27, 45, .22);
+      --radius: 30px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(226,166,77,.32), transparent 26rem),
+        radial-gradient(circle at 82% 18%, rgba(80,97,119,.34), transparent 29rem),
+        linear-gradient(135deg, #eef3f8 0%, var(--paper) 50%, #dde5ef 100%);
+    }
+    .wrap {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .badge, .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid rgba(20,35,62,.12);
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(14px);
+      border-radius: 999px;
+      padding: 11px 15px;
+      font-weight: 950;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: var(--navy);
+      box-shadow: 0 12px 28px rgba(20,35,62,.08);
+    }
+    .status { color: #28533a; }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(127,190,139,.18);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .photo-card, .brief-card, .panel {
+      border: 1px solid rgba(20,35,62,.12);
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+    }
+    .photo-card {
+      padding: 16px;
+      position: relative;
+      transform: rotate(-.8deg);
+    }
+    .photo-card:before {
+      content: "OPS FLOOR • ACTIVE";
+      position: absolute;
+      left: 30px;
+      top: 30px;
+      z-index: 2;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(21,25,35,.66);
+      border: 1px solid rgba(255,255,255,.24);
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: .08em;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      min-height: 640px;
+      object-fit: cover;
+      border-radius: 22px;
+      display: block;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 16px 44px rgba(0,0,0,.22);
+    }
+    .brief-card {
+      padding: clamp(28px, 5vw, 56px);
+      overflow: hidden;
+      position: relative;
+    }
+    .brief-card:after {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      right: -118px;
+      bottom: -128px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(226,166,77,.45), rgba(220,232,246,.6));
+    }
+    h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(46px, 8vw, 96px);
+      line-height: .88;
+      letter-spacing: -.075em;
+      color: var(--navy);
+    }
+    .lede {
+      margin: 0;
+      color: #34415b;
+      font-size: clamp(18px, 2.1vw, 25px);
+      line-height: 1.45;
+      max-width: 760px;
+      position: relative;
+      z-index: 1;
+    }
+    .metrics {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .metric {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(20,35,62,.1);
+    }
+    .metric strong {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .metric span {
+      display: block;
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 950;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .panel { padding: 26px; }
+    .panel h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 30px;
+      letter-spacing: -.045em;
+    }
+    .panel p, .panel li {
+      color: #3d485f;
+      line-height: 1.72;
+      font-size: 16px;
+    }
+    .panel ul { padding-left: 20px; margin-bottom: 0; }
+    .dark {
+      color: white;
+      background: linear-gradient(135deg, #14233e, #2a4367);
+      position: relative;
+      overflow: hidden;
+    }
+    .dark h2, .dark p, .dark li { color: white; }
+    .dark:after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      bottom: -88px;
+      width: 210px;
+      height: 210px;
+      border-radius: 999px;
+      background: rgba(226,166,77,.32);
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .button {
+      display: inline-flex;
+      text-decoration: none;
+      color: var(--navy);
+      background: white;
+      border: 1px solid rgba(20,35,62,.14);
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 950;
+      box-shadow: 0 10px 22px rgba(20,35,62,.1);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 26px;
+      font-size: 14px;
+    }
+    @media (max-width: 900px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .photo-card { transform: none; order: 2; }
+      .brief-card { order: 1; }
+      .hero-photo { min-height: 0; }
+      .metrics { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="badge"><span class="dot"></span> Breakroom-adjacent command center</div>
+      <div class="status">Status: Standing by with phone</div>
+    </div>
+
+    <section class="hero" aria-labelledby="page-title">
+      <aside class="photo-card" aria-label="Featured operations room photo">
+        <img class="hero-photo" src="assets/operations-room.jpg" alt="A professional standing in an operations room with a phone, equipment racks, cabinets, and workplace gear.">
+      </aside>
+      <article class="brief-card">
+        <div class="badge">Filed under: operational readiness</div>
+        <h1 id="page-title">Operations Room Briefing</h1>
+        <p class="lede">A phone-in-hand command posture captured in the wild: equipment stacks humming, cabinets on standby, and one workplace professional projecting the calm authority of someone who knows exactly which box contains the important cable.</p>
+        <div class="metrics" aria-label="Operations readiness metrics">
+          <div class="metric"><strong>Equipment Stack Confidence</strong><span>Stacked</span></div>
+          <div class="metric"><strong>Pocket Technology Status</strong><span>Deployed</span></div>
+          <div class="metric"><strong>Room Authority</strong><span>Certified</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Executive Summary</h2>
+        <p>The scene presents a strong operational profile: server-like equipment in formation, a serious countertop command zone, a refrigerator quietly maintaining morale, and a phone held at the exact angle required for decisive workplace leadership.</p>
+        <p>Primary finding: this is not merely a room. This is a breakroom-adjacent command center with excellent “I can fix that after lunch” energy.</p>
+      </article>
+      <article class="panel dark">
+        <h2>Action Items</h2>
+        <ul>
+          <li>Preserve the phone-in-hand stance for future incident response training.</li>
+          <li>Confirm all equipment racks understand who is in charge.</li>
+          <li>Investigate whether the countertop has achieved unofficial help-desk status.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top:24px;">
+      <h2>Official Diagnosis</h2>
+      <p>Professional presence: high. Equipment density: notable. Overall rating: certified operations-room confidence with a bonus point for handheld technology readiness.</p>
+      <div class="actions">
+        <a class="button repo-link" href="https://github.com/jdesgarennes/operations-room-briefing">View the repo</a>
+        <a class="button" href="#page-title">Back to the briefing</a>
+      </div>
+    </section>
+
+    <footer>Built as a tiny GitHub Pages briefing, optimized for calm authority, equipment stacks, and tasteful operational humor.</footer>
+  </main>
+</body>
+</html>
